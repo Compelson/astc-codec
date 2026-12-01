@@ -3,3 +3,4 @@ bazel-*
 build
 .vs
 .vscode
+x64/

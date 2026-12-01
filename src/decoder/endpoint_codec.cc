@@ -81,28 +81,28 @@ RgbColor StripAlpha(const RgbaColor& c) {
 }
 
 template<typename ContainerType>
-void Quantize(ContainerType* const c, size_t max_value) {
+void Quantize(ContainerType* const c, int max_value) {
   for (auto& x : *c) {
     x = QuantizeCEValueToRange(x, max_value);
   }
 }
 
 template<typename ArrayType>
-ArrayType QuantizeColor(const ArrayType& c, size_t max_value) {
+ArrayType QuantizeColor(const ArrayType& c, int max_value) {
   ArrayType result = c;
   Quantize(&result, max_value);
   return result;
 }
 
 template<typename ContainerType>
-void Unquantize(ContainerType* const c, size_t max_value) {
+void Unquantize(ContainerType* const c, int max_value) {
   for (auto& x : *c) {
     x = UnquantizeCEValueFromRange(x, max_value);
   }
 }
 
 template<typename ArrayType>
-ArrayType UnquantizeColor(const ArrayType& c, size_t max_value) {
+ArrayType UnquantizeColor(const ArrayType& c, int max_value) {
   ArrayType result = c;
   Unquantize(&result, max_value);
   return result;
